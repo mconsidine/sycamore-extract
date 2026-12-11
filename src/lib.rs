@@ -2,9 +2,11 @@
 //! Zero 2 W (Cortex-A53). Exposes `detect_stars(image, ...)` to Python via PyO3
 //! with zero-copy access to a C-contiguous uint8 numpy image.
 //!
-//! The 1-D and 2-D gate tests are closely derived from CedarDetect
-//! (https://github.com/smroid/cedar-detect, Apache-2.0) by Steven Rosenthal.
-//! This file is an Apache-2.0 derivative work.
+//! Since v0.7.0 the 1-D gate is a matched filter implemented independently from
+//! classical signal-detection theory (North, Turin, Van Trees); no CedarDetect
+//! source code is retained. The pipeline structure was informed by study of
+//! CedarDetect (https://github.com/smroid/cedar-detect, Apache-2.0) by Steven
+//! Rosenthal, as acknowledged in NOTICE.
 //!
 //! Pipeline:
 //!   1. Cheap noise estimate from dark midline cuts.
