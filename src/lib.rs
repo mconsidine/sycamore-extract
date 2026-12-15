@@ -2417,7 +2417,9 @@ fn detect_roi_window(
 /// Extract an (N, 4) int32 or int64 numpy window list into Vec<[i64; 4]>.
 fn extract_windows_array(windows: &Bound<'_, PyAny>) -> PyResult<Vec<[i64; 4]>> {
     fn rows<T: Copy + Into<i64>>(s: &[T]) -> Vec<[i64; 4]> {
-        s.chunks_exact(4)
+        s.as_chunks::<4>()
+            .0
+            .iter()
             .map(|c| [c[0].into(), c[1].into(), c[2].into(), c[3].into()])
             .collect()
     }
