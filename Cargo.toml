@@ -2,10 +2,10 @@
 name = "star_detect"
 version = "0.14.2"
 edition = "2021"
-# This crate's 1-D and 2-D star "gate" logic is closely derived from CedarDetect
-# (https://github.com/smroid/cedar-detect) by Steven Rosenthal, which is licensed
-# under Apache-2.0. This crate is therefore an Apache-2.0 derivative work: keep the
-# LICENSE and attribution if you redistribute.
+# Since v0.7.0 the only 1-D gate is a matched filter implemented independently
+# from classical signal-detection theory; no CedarDetect source code is retained.
+# The overall pipeline structure was informed by study of CedarDetect
+# (https://github.com/smroid/cedar-detect, Apache-2.0) by Steven Rosenthal; see NOTICE.
 license = "Apache-2.0"
 
 [lib]
